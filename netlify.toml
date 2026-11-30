@@ -143,3 +143,246 @@
   to = "/library.html"
   status = 301
   force = true
+
+# ── Historic Hotels small chapters folded into 8 regional pages, 30 Nov 2026 (Mark's yes) ──
+# The old chapter files stay in the repo; force = true makes the forward win over them.
+[[redirects]]
+  from = "/historic-hotels-connecticut.html"
+  to = "/historic-hotels-new-england.html#connecticut"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-connecticut"
+  to = "/historic-hotels-new-england.html#connecticut"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-maine.html"
+  to = "/historic-hotels-new-england.html#maine"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-maine"
+  to = "/historic-hotels-new-england.html#maine"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-new-hampshire.html"
+  to = "/historic-hotels-new-england.html#new-hampshire"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-new-hampshire"
+  to = "/historic-hotels-new-england.html#new-hampshire"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-rhode-island.html"
+  to = "/historic-hotels-new-england.html#rhode-island"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-rhode-island"
+  to = "/historic-hotels-new-england.html#rhode-island"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-vermont.html"
+  to = "/historic-hotels-new-england.html#vermont"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-vermont"
+  to = "/historic-hotels-new-england.html#vermont"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-delaware.html"
+  to = "/historic-hotels-mid-atlantic.html#delaware"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-delaware"
+  to = "/historic-hotels-mid-atlantic.html#delaware"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-maryland.html"
+  to = "/historic-hotels-mid-atlantic.html#maryland"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-maryland"
+  to = "/historic-hotels-mid-atlantic.html#maryland"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-new-jersey.html"
+  to = "/historic-hotels-mid-atlantic.html#new-jersey"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-new-jersey"
+  to = "/historic-hotels-mid-atlantic.html#new-jersey"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-alabama.html"
+  to = "/historic-hotels-the-south.html#alabama"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-alabama"
+  to = "/historic-hotels-the-south.html#alabama"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-arkansas.html"
+  to = "/historic-hotels-the-south.html#arkansas"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-arkansas"
+  to = "/historic-hotels-the-south.html#arkansas"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-kentucky.html"
+  to = "/historic-hotels-the-south.html#kentucky"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-kentucky"
+  to = "/historic-hotels-the-south.html#kentucky"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-tennessee.html"
+  to = "/historic-hotels-the-south.html#tennessee"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-tennessee"
+  to = "/historic-hotels-the-south.html#tennessee"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-michigan.html"
+  to = "/historic-hotels-upper-midwest.html#michigan"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-michigan"
+  to = "/historic-hotels-upper-midwest.html#michigan"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-minnesota.html"
+  to = "/historic-hotels-upper-midwest.html#minnesota"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-minnesota"
+  to = "/historic-hotels-upper-midwest.html#minnesota"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-wisconsin.html"
+  to = "/historic-hotels-upper-midwest.html#wisconsin"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-wisconsin"
+  to = "/historic-hotels-upper-midwest.html#wisconsin"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-new-mexico.html"
+  to = "/historic-hotels-southwest.html#new-mexico"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-new-mexico"
+  to = "/historic-hotels-southwest.html#new-mexico"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-oklahoma.html"
+  to = "/historic-hotels-southwest.html#oklahoma"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-oklahoma"
+  to = "/historic-hotels-southwest.html#oklahoma"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-montana.html"
+  to = "/historic-hotels-mountain-west.html#montana"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-montana"
+  to = "/historic-hotels-mountain-west.html#montana"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-wyoming.html"
+  to = "/historic-hotels-mountain-west.html#wyoming"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-wyoming"
+  to = "/historic-hotels-mountain-west.html#wyoming"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-alaska.html"
+  to = "/historic-hotels-pacific-northwest-and-alaska.html#alaska"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-alaska"
+  to = "/historic-hotels-pacific-northwest-and-alaska.html#alaska"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-oregon.html"
+  to = "/historic-hotels-pacific-northwest-and-alaska.html#oregon"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-oregon"
+  to = "/historic-hotels-pacific-northwest-and-alaska.html#oregon"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-washington.html"
+  to = "/historic-hotels-pacific-northwest-and-alaska.html#washington"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-washington"
+  to = "/historic-hotels-pacific-northwest-and-alaska.html#washington"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-puerto-rico.html"
+  to = "/historic-hotels-caribbean.html#puerto-rico"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-puerto-rico"
+  to = "/historic-hotels-caribbean.html#puerto-rico"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-u-s-virgin-islands.html"
+  to = "/historic-hotels-caribbean.html#u-s-virgin-islands"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/historic-hotels-u-s-virgin-islands"
+  to = "/historic-hotels-caribbean.html#u-s-virgin-islands"
+  status = 301
+  force = true
