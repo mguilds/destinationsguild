@@ -72,6 +72,8 @@ img{display:block;width:100%;object-fit:cover;}
 .hero::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#b31942 0 45%,#fff 45% 55%,#0a3161 55% 100%);}
 .hero-flag{position:absolute;right:22px;top:26px;width:104px;height:60px;opacity:.95;box-shadow:0 3px 10px rgba(0,0,0,.3);border-radius:3px;}
 .h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.1rem,5.4vw,3.3rem);font-weight:700;line-height:1.05;margin-bottom:.5rem;text-shadow:0 2px 8px rgba(0,0,0,.3);}
+.hero .h1{padding-right:130px;}
+@media(max-width:600px){.hero .h1{padding-right:0;}.hero-flag{display:none;}}
 .hero p{font-size:15.5px;max-width:640px;text-shadow:0 1px 4px rgba(0,0,0,.35);}
 .hero-btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:1.2rem;}
 .hbtn{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#0a3161;background:#fff;padding:9px 15px;border-radius:9px;text-decoration:none;cursor:pointer;transition:transform .12s;box-shadow:0 2px 8px rgba(0,0,0,.22);border:none;}
