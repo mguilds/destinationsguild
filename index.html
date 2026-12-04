@@ -2046,7 +2046,9 @@ document.getElementById('searchBtnVr').addEventListener('click', () => {
   if (co.value) u += '&endDate=' + co.value;
   const slug = raw.split(',')[0].trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'any';
   try { if (window.gtag) window.gtag('event','site_search_vrbo',{ destination: slug }); } catch(e){}
-  window.open('https://vrbo.com/affiliate?landingPage=https%3A%2F%2Fwww.vrbo.com&camref=1110lGocr&creativeref=1101l63118&adref=PZZRfyk8Qr', '_blank'); // Mark 3 Dec: open Vrbo's own home page (the exact link he made in the Link builder)
+  // Mark 4 Dec: Vrbo's own home-page box would not let him type a city, so a typed destination now goes straight to Vrbo's results for that place and dates. Blank box = Vrbo home page, as before. Same partner codes.
+  const VRBO_AFF = '&camref=1110lGocr&creativeref=1101l63118&adref=PZZRfyk8Qr';
+  window.open('https://vrbo.com/affiliate?landingPage=' + encodeURIComponent(raw ? u : 'https://www.vrbo.com') + VRBO_AFF, '_blank');
 });
 
 // ── STAY22 FILTERS ──
