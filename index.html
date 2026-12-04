@@ -752,6 +752,18 @@ body.dg-has-bar .chat-fab{ bottom:calc(56px + 20px); }
 .ci-txt h4{ color:#1B3A6B; }
 </style>
 <style>/* Phone: white search-box category icons (Mark 2026-10-24) */@media (max-width:680px){.catrow .cattab svg{stroke:#ffffff !important;}}</style>
+<style id="dg-clean-search">
+/* CLEAN SEARCH BOX — 4 Dec 2026, Mark's order. Delete this block to bring the hidden pieces back. */
+header.dg-nav,.lang-float,.search-wrap .catrow,#dgusPop,#dgHol,.search-wrap .powered,.search-wrap .dg-trust,#searchBtnBk{display:none !important;}
+.dg-go-row{display:flex;gap:12px;margin-top:12px;}
+.dg-go-row .srch-btn{flex:1 1 0;height:auto !important;min-height:56px !important;padding:8px 16px !important;font-size:16px;font-weight:700;gap:10px;border-radius:12px;}
+.dg-go-row .srch-btn i{font-size:22px;}
+.dg-go-row .srch-btn span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left;}
+.dg-go-row .srch-btn small{font-size:11.5px;font-weight:500;opacity:.88;letter-spacing:.02em;}
+#searchBtn.dg-go{background:#2F76D8;} #searchBtn.dg-go:hover{background:#2563b8;}
+#searchBtnVr.dg-go{background:#1b3a6b !important;} #searchBtnVr.dg-go:hover{background:#142d54 !important;}
+@media(max-width:480px){.dg-go-row{flex-direction:column;gap:10px;}}
+</style>
 </head>
 <body>
 <div class="lang-float noi18n"><a class="lang-tgl" data-lang="es" onclick="setLang('es')" role="button" tabindex="0" aria-label="Cambiar a Español"><svg class="mxflag" viewBox="0 0 24 16" width="16" height="11" aria-hidden="true"><rect width="8" height="16" fill="#006847"/><rect x="8" width="8" height="16" fill="#ffffff"/><rect x="16" width="8" height="16" fill="#CE1126"/></svg>ES</a><a class="lang-tgl active" data-lang="en" onclick="setLang('en')" role="button" tabindex="0" aria-label="Switch to English"><svg class="usflag" viewBox="0 0 24 16" width="16" height="11" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><rect width="24" height="1.85" fill="#B22234"/><rect width="24" height="1.85" y="3.7" fill="#B22234"/><rect width="24" height="1.85" y="7.4" fill="#B22234"/><rect width="24" height="1.85" y="11.1" fill="#B22234"/><rect width="24" height="1.85" y="14.15" fill="#B22234"/><rect width="11" height="8.6" fill="#3C3B6E"/></svg>EN</a><a class="lang-tgl" data-lang="fr" onclick="setLang('fr')" role="button" tabindex="0" aria-label="Passer au français (Canada)"><svg class="caflag" viewBox="0 0 24 16" width="16" height="11" aria-hidden="true"><rect width="24" height="16" fill="#ffffff"/><rect width="6" height="16" fill="#D52B1E"/><rect x="18" width="6" height="16" fill="#D52B1E"/><path d="M12 3.2l.7 1.7 1.8-.4-.8 1.5 1.3.7-1.6.5.3 1.8-1.5-1-1.5 1 .3-1.8-1.6-.5 1.3-.7-.8-1.5 1.8.4z" fill="#D52B1E"/></svg>FR</a></div>
@@ -1010,11 +1022,12 @@ body.dg-has-bar .chat-fab{ bottom:calc(56px + 20px); }
     <div class="row2">
       <div class="fld"><span class="flbl">Check-in</span><div class="ico-w"><i class="ti ti-calendar-event"></i><input class="inp" type="date" id="checkin"></div></div>
       <div class="fld"><span class="flbl">Check-out</span><div class="ico-w"><i class="ti ti-calendar-check"></i><input class="inp" type="date" id="checkout"></div></div>
-      <button class="srch-btn" id="searchBtn" title="See hotels on Trip.com"><i class="ti ti-compass"></i>Trip.com</button>
-      <!-- BOOKING.COM BUTTON — added 25 Nov 2026 on Mark's order: same place and dates, through our CJ Booking.com link. -->
+    </div>
+    <!-- THE TWO BOOKING BUTTONS — 4 Dec 2026, Mark's order: Hotels (Trip.com) and Vacation Homes (Vrbo). Booking.com left the search box; its button stays hidden so its script keeps working. -->
+    <div class="dg-go-row">
+      <button class="srch-btn dg-go" id="searchBtn" title="Find hotels on Trip.com"><i class="ti ti-building"></i><span>Hotels<small>on Trip.com</small></span></button>
       <button class="srch-btn" id="searchBtnBk" title="See hotels on Booking.com" style="background:#003b95;"><i class="ti ti-building"></i>Booking.com</button>
-      <!-- VRBO BUTTON — 3 Dec 2026, Mark's order: replaces the Expedia button. Same place, dates and guests, through our Expedia Group (Vrbo) partner link. -->
-      <button class="srch-btn" id="searchBtnVr" title="See vacation homes on Vrbo" style="background:#245abc;"><i class="ti ti-home"></i>Vrbo</button>
+      <button class="srch-btn dg-go" id="searchBtnVr" title="Find vacation homes on Vrbo"><i class="ti ti-home"></i><span>Vacation Homes<small>on Vrbo</small></span></button>
     </div>
     <!-- HOLIDAY DATES under the search box — added 8 Nov 2026 by the GM on Mark's order ("I don't know what the holiday dates are").
          Phone and browser calendars can't be marked, so the next holidays are shown as buttons that fill in the dates. Delete this block to remove. -->
@@ -1082,7 +1095,7 @@ body.dg-has-bar .chat-fab{ bottom:calc(56px + 20px); }
             skip=true; ci.dispatchEvent(new Event('change',{bubbles:true}));
             co.value=iso(z);
             [].forEach.call(row.children,function(c){c.classList.remove('on');}); b.classList.add('on');
-            show(h[1]+' is '+nice(h[2])+'. We filled in '+nice(a)+' to '+nice(z)+' — change the dates if you like, then tap Trip.com, Booking.com or Vrbo.');
+            show(h[1]+' is '+nice(h[2])+'. We filled in '+nice(a)+' to '+nice(z)+' — change the dates if you like, then tap Hotels or Vacation Homes.');
             try{gtag('event','holiday_chip',{holiday:h[1]});}catch(e){}
           });
           row.appendChild(b);
@@ -3181,6 +3194,9 @@ document.querySelectorAll('.ccard').forEach(card => {
       var ra=right.querySelector('.dgb-art').getBoundingClientRect();
       left.style.left=(parseFloat(left.style.left)+((w.left-GAP)-la.right))+'px';
       right.style.left=(parseFloat(right.style.left)+((w.right+GAP)-ra.left))+'px';
+      var ln=left.querySelector('.dgb-name').getBoundingClientRect(), rn=right.querySelector('.dgb-name').getBoundingClientRect(), CLEAR=18;
+      var need=Math.max(0, ln.right-(w.left-CLEAR), (w.right+CLEAR)-rn.left);
+      if(need){ left.style.left=(parseFloat(left.style.left)-need)+'px'; right.style.left=(parseFloat(right.style.left)+need)+'px'; }
       line.style.top=Math.min(r.height-44,(w.bottom-r.top)+14)+'px';
     }
     place();
