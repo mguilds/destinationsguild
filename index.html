@@ -1179,6 +1179,30 @@ header.dg-nav,.lang-float,.search-wrap .catrow,#dgusPop,#dgHol,.search-wrap .pow
   /* wide screens: the Guild menu is fixed on the left, so keep the cards in the clear column beside it, centred like the search card */
   @media(min-width:1250px){ .dgus-mapwrap,.dgus-cities,.dgus-book{ max-width:calc(100vw - 2 * (max(16px, (100vw - 1292px) / 2 + 16px) + 262px)); } }
 </style>
+<style id="dg-growth-css">
+  /* 4 Dec 2026, Mark: colour the state map by how America grew. Each state takes the colour of the piece it mostly came from. */
+  .dgus-svg .st a[data-era="1"] path{fill:#f6d27a;}
+  .dgus-svg .st a[data-era="2"] path{fill:#f4b183;}
+  .dgus-svg .st a[data-era="3"] path{fill:#9fd3a8;}
+  .dgus-svg .st a[data-era="4"] path{fill:#f7a8c4;}
+  .dgus-svg .st a[data-era="5"] path{fill:#e8897a;}
+  .dgus-svg .st a[data-era="6"] path{fill:#9cc9ee;}
+  .dgus-svg .st a[data-era="7"] path{fill:#c9a6e0;}
+  .dgus-svg .st a[data-era="8"] path{fill:#7fd1c4;}
+  .dgus-svg .st a:hover path,.dgus-svg .st a:focus path{fill:#ffffff !important;}
+  .dgus-svg.dg-pick .st a path{opacity:.22;transition:opacity .15s;}
+  .dgus-svg.dg-pick .st a.dg-on path{opacity:1;}
+  .dg-grow{max-width:760px;margin:12px auto 4px;text-align:left;}
+  .dg-grow h3{margin:0 0 4px;text-align:center;font:700 26px 'Cormorant Garamond',Georgia,serif;color:#fff;letter-spacing:.02em;}
+  .dg-grow .dg-native{margin:0 auto 10px;max-width:640px;text-align:center;font:500 13.5px/1.45 'DM Sans',Arial,sans-serif;color:#d6e4f7;}
+  .dg-grow-keys{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 10px;}
+  .dg-grow-keys button{display:flex;align-items:center;gap:9px;width:100%;padding:6px 10px;border:1px solid rgba(255,255,255,.22);border-radius:9px;background:rgba(255,255,255,.07);color:#fff;font:600 13.5px/1.25 'DM Sans',Arial,sans-serif;text-align:left;cursor:pointer;}
+  .dg-grow-keys button:hover,.dg-grow-keys button:focus-visible,.dg-grow-keys button[aria-pressed="true"]{background:rgba(255,255,255,.2);border-color:#fff;}
+  .dg-grow-keys i{flex:0 0 18px;height:18px;border-radius:4px;border:1px solid #1b3a6b;}
+  .dg-grow-keys b{font-weight:800;color:#ffe3a3;margin-left:auto;padding-left:8px;white-space:nowrap;}
+  .dg-grow .dg-grow-hint{margin:8px 0 0;text-align:center;font:500 12.5px 'DM Sans',Arial,sans-serif;color:#bcd0ec;}
+  @media(max-width:600px){ .dg-grow-keys{grid-template-columns:1fr;} }
+</style>
 <section class="dgus" id="usa" aria-labelledby="dgus-h">
   <h2 id="dgus-h">Or start with a state</h2>
   <p class="dgus-sub">Tap any state for its Guild guide, its cities and its hotels.</p>
@@ -1254,11 +1278,44 @@ header.dg-nav,.lang-float,.search-wrap .catrow,#dgusPop,#dgHol,.search-wrap .pow
   <p class="dgus-small"><span>Small states:</span><a href="vermont.html" title="Vermont">VT</a><a href="new-hampshire.html" title="New Hampshire">NH</a><a href="massachusetts.html" title="Massachusetts">MA</a><a href="rhode-island.html" title="Rhode Island">RI</a><a href="connecticut.html" title="Connecticut">CT</a><a href="new-jersey.html" title="New Jersey">NJ</a><a href="delaware.html" title="Delaware">DE</a><a href="maryland.html" title="Maryland">MD</a><a href="washington-dc.html" title="Washington, D.C.">DC</a></p>
   </div>
   <script>(function(){try{var s=document.getElementById('dgusSvg'),h=document.getElementById('dgusHover');if(!s||!h)return;var d=h.textContent;
-  function show(e){var a=e.target.closest&&e.target.closest('a[data-n]');if(!a)return;h.textContent=a.getAttribute('data-c')?a.getAttribute('data-n')+' \u2014 open the city hotel guide':a.getAttribute('data-n')+' \u2014 open the state guide';}
+  function show(e){var a=e.target.closest&&e.target.closest('a[data-n]');if(!a)return;h.textContent=a.getAttribute('data-c')?a.getAttribute('data-n')+' \u2014 open the city hotel guide':a.getAttribute('data-n')+(a.getAttribute('data-g')?' \u00b7 '+a.getAttribute('data-g'):'')+' \u2014 open the state guide';}
   function hide(){h.textContent=d;}
   s.addEventListener('mouseover',show);s.addEventListener('focusin',show);s.addEventListener('mouseleave',hide);s.addEventListener('focusout',hide);
   s.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-n]');if(!a)return;try{gtag('event','us_map_click',{place:a.getAttribute('data-n')});}catch(_){}});}catch(_){}})();</script>
 
+    <div class="dg-grow" id="dgGrow" aria-labelledby="dg-grow-h">
+    <h3 id="dg-grow-h">How America grew</h3>
+    <p class="dg-native">Before any treaty or purchase, every one of these lands was already home to Native nations &mdash; hundreds of them, with their own names for every river and mountain.</p>
+    <div class="dg-grow-keys">
+      <button type="button" data-k="1" aria-pressed="false"><i style="background:#f6d27a"></i>The 13 original colonies<b>1776</b></button>
+      <button type="button" data-k="2" aria-pressed="false"><i style="background:#f4b183"></i>Won in the Revolution<b>1783</b></button>
+      <button type="button" data-k="3" aria-pressed="false"><i style="background:#9fd3a8"></i>Louisiana Purchase, from France<b>1803</b></button>
+      <button type="button" data-k="4" aria-pressed="false"><i style="background:#f7a8c4"></i>Florida, from Spain<b>1819</b></button>
+      <button type="button" data-k="5" aria-pressed="false"><i style="background:#e8897a"></i>Texas, an independent republic, joins<b>1845</b></button>
+      <button type="button" data-k="6" aria-pressed="false"><i style="background:#9cc9ee"></i>Oregon Country, settled with Britain<b>1846</b></button>
+      <button type="button" data-k="7" aria-pressed="false"><i style="background:#c9a6e0"></i>The Southwest, from Mexico<b>1848&ndash;53</b></button>
+      <button type="button" data-k="8" aria-pressed="false"><i style="background:#7fd1c4"></i>Alaska from Russia &middot; Hawaii<b>1867 &middot; 1898</b></button>
+    </div>
+    <p class="dg-grow-hint">Tap a colour to light up those states. Each state shows the piece it mostly came from.</p>
+  </div>
+  <script>(function(){try{
+    var E={1:['New Hampshire','Massachusetts','Rhode Island','Connecticut','New York','New Jersey','Pennsylvania','Delaware','Maryland','Virginia','North Carolina','South Carolina','Georgia','Washington, D.C.'],
+      2:['Vermont','Maine','West Virginia','Kentucky','Tennessee','Ohio','Indiana','Illinois','Michigan','Wisconsin','Alabama','Mississippi'],
+      3:['Louisiana','Arkansas','Missouri','Iowa','Minnesota','North Dakota','South Dakota','Nebraska','Kansas','Oklahoma','Montana','Wyoming','Colorado'],
+      4:['Florida'],5:['Texas'],6:['Oregon','Washington','Idaho'],7:['California','Nevada','Utah','Arizona','New Mexico'],8:['Alaska','Hawaii']};
+    var L={1:'one of the 13 original colonies',2:'won in the Revolution, 1783',3:'Louisiana Purchase, 1803',4:'from Spain, 1819',5:'joined as a republic, 1845',6:'Oregon Country, 1846',7:'from Mexico, 1848',8:''};
+    var svg=document.getElementById('dgusSvg'); if(!svg) return;
+    var by={}; for(var k in E){ E[k].forEach(function(n){ by[n]=k; }); }
+    [].forEach.call(svg.querySelectorAll('.st a[data-n]'),function(a){ var k=by[a.getAttribute('data-n')]; if(!k) return; a.setAttribute('data-era',k);
+      var g=L[k]; if(a.getAttribute('data-n')==='Alaska') g='from Russia, 1867'; if(a.getAttribute('data-n')==='Hawaii') g='a kingdom until 1893, annexed 1898'; if(g) a.setAttribute('data-g',g); });
+    var btns=[].slice.call(document.querySelectorAll('#dgGrow .dg-grow-keys button'));
+    btns.forEach(function(b){ b.addEventListener('click',function(){ var on=b.getAttribute('aria-pressed')!=='true';
+      btns.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      [].forEach.call(svg.querySelectorAll('.st a'),function(a){ a.classList.toggle('dg-on', on && a.getAttribute('data-era')===b.getAttribute('data-k')); });
+      svg.classList.toggle('dg-pick', on); if(on) b.setAttribute('aria-pressed','true');
+      try{ gtag('event','us_map_era',{era:b.getAttribute('data-k')}); }catch(_){}
+    }); });
+  }catch(_){}})();</script>
   <p class="dgus-leg"><i></i>a red dot means we have a full city hotel guide there &middot; <a href="us-states-library.html">all 56 states &amp; territories</a></p>
 
   <h2 style="margin-top:26px;">America&rsquo;s Great Cities</h2>
