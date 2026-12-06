@@ -172,7 +172,7 @@
 <header class="topbar"><div class="topbar-inner">
   <span class="tb-affil">An Affiliate of Trip.com</span>
   <span class="tb-brand-name">&#127757; Destinations Guild Travel</span>
-  <nav class="tb-nav"><a href="index.html">Home</a><a href="https://us.trip.com/hotels/?Allianceid=8217189&amp;SID=317113714&amp;trip_sub1=vacation-homes&amp;trip_sub3=nav-hotels" target="_blank" rel="sponsored nofollow noopener">Hotels</a><a href="cruises.html">Cruises</a><a href="vacation-homes.html" class="here">Vacation Homes</a><a href="library.html">The Guild Travel Library</a><a href="destinations.html">Destinations</a><a href="travel-essentials.html">Travel Essentials</a><a href="our-story.html">Our Story</a></nav>
+  <nav class="tb-nav"><a href="index.html">Home</a><a href="hotels.html">Hotels</a><a href="cruises.html">Cruises</a><a href="vacation-homes.html" class="here">Vacation Homes</a><a href="library.html">The Guild Travel Library</a><a href="destinations.html">Destinations</a><a href="travel-essentials.html">Travel Essentials</a><a href="our-story.html">Our Story</a></nav>
 </div></header>
 <main class="wrap">
   <div class="crumb"><a href="index.html">Home</a> &rsaquo; <strong>Vacation Homes</strong></div>
@@ -191,6 +191,80 @@
       <a href="#faq">FAQ</a>
     </div>
   </div>
+
+<!-- STAY SEARCH BOX - 6 Dec 2026, Mark: "there is no way to check availability or to book a property" on Hotels and Vacation Homes. Same partners and links as the home page search: hotels go to Trip.com (city looked up first), homes go to Vrbo. -->
+<style id="dg-stay-search-css">
+  .dgss{background:linear-gradient(180deg,#1d4f91,#16305c);border-radius:16px;padding:20px 20px 16px;margin:6px 0 24px;color:#fff;box-shadow:0 6px 22px rgba(22,48,92,.25);}
+  .dgss h2{margin:0 0 4px;font:700 24px/1.2 'Cormorant Garamond',Georgia,serif;color:#fff;border:0;padding:0;}
+  .dgss p.dgss-sub{margin:0 0 14px;font-size:14.5px;color:#dbe6f5;}
+  .dgss-grid{display:grid;grid-template-columns:2fr 1fr 1fr 0.8fr;gap:10px;align-items:end;}
+  .dgss label{display:block;font:700 11.5px/1 'DM Sans',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#cfe0f7;margin:0 0 6px;}
+  .dgss input,.dgss select{width:100%;box-sizing:border-box;height:46px;border:1px solid #c9d6ea;border-radius:10px;padding:0 12px;font:500 16px 'DM Sans',Arial,sans-serif;color:#1b2c4d;background:#fff;}
+  .dgss-go{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .dgss-btn{flex:0 0 auto;min-width:240px;height:50px;border:0;border-radius:10px;background:#2F76D8;color:#fff;font:700 17px 'DM Sans',Arial,sans-serif;cursor:pointer;padding:0 22px;}
+  .dgss-btn:hover,.dgss-btn:focus-visible{background:#3d86ea;}
+  .dgss-btn small{display:block;font-weight:500;font-size:12px;opacity:.9;}
+  .dgss-alt{font-size:14px;color:#dbe6f5;}
+  .dgss-alt a{color:#ffd36b;font-weight:600;}
+  .dgss-note{margin:10px 0 0;font-size:13px;color:#b9cbe5;}
+  @media(max-width:760px){ .dgss-grid{grid-template-columns:1fr 1fr;} .dgss-grid .dgss-dest{grid-column:1 / -1;} .dgss-btn{width:100%;min-width:0;} }
+</style>
+<div class="dgss" id="dgss" data-mode="homes" data-page="vacation-homes">
+  <h2>Check availability and book a vacation home</h2>
+  <p class="dgss-sub">Type the town, choose your dates and the number of guests, and we&rsquo;ll open Vrbo&rsquo;s homes for that place and those dates.</p>
+  <div class="dgss-grid">
+    <div class="dgss-dest"><label for="dgss-dest">Where are you going?</label><input id="dgss-dest" type="text" placeholder="City or town, e.g. Laguna Hills, California" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-form-type="other"></div>
+    <div><label for="dgss-in">Check-in</label><input id="dgss-in" type="date"></div>
+    <div><label for="dgss-out">Check-out</label><input id="dgss-out" type="date"></div>
+    <div><label for="dgss-guests">Guests</label><select id="dgss-guests"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="8">8</option><option value="10">10+</option></select></div>
+  </div>
+  <div class="dgss-go">
+    <button type="button" class="dgss-btn" id="dgss-btn">Search vacation homes<small>on Vrbo &mdash; opens in a new tab</small></button>
+    <span class="dgss-alt">Want a hotel instead? <a href="hotels.html">Search hotels</a></span>
+  </div>
+  <p class="dgss-note">Prices, availability and booking are on Vrbo. Destinations Guild may earn a commission when you book, at no extra cost to you.</p>
+</div>
+<script id="dg-stay-search-js">
+(function(){
+  var box=document.getElementById('dgss'); if(!box) return;
+  var mode=box.getAttribute('data-mode'), page=box.getAttribute('data-page')||'page';
+  var ci=document.getElementById('dgss-in'), co=document.getElementById('dgss-out');
+  var t=new Date(); var iso=function(d){return d.toISOString().slice(0,10);};
+  ci.min=iso(t); co.min=iso(new Date(t.getTime()+864e5));
+  ci.addEventListener('change',function(){ if(!ci.value) return; var n=new Date(ci.value+'T12:00:00'); n.setDate(n.getDate()+1); co.min=iso(n); if(!co.value||co.value<=ci.value) co.value=iso(n); });
+  var AFF='Allianceid=8217189&SID=317113714';
+  document.getElementById('dgss-btn').addEventListener('click',function(){
+    var raw=(document.getElementById('dgss-dest').value||'').trim();
+    var key=raw.split(',')[0].trim().toLowerCase();
+    var slug=key.replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'any';
+    var guests=document.getElementById('dgss-guests').value;
+    try{ if(window.gtag) window.gtag('event', mode==='homes'?'site_search_vrbo':'site_search', {destination: slug, page: page}); }catch(e){}
+    if(mode==='homes'){
+      var u='https://www.vrbo.com/search?adults='+guests;
+      if(raw) u+='&destination='+encodeURIComponent(raw);
+      if(ci.value) u+='&startDate='+ci.value;
+      if(co.value) u+='&endDate='+co.value;
+      var VRBO_AFF='&camref=1110lGocr&creativeref=1101l63118&adref=PZZRfyk8Qr';
+      window.open('https://vrbo.com/affiliate?landingPage='+encodeURIComponent(raw?u:'https://www.vrbo.com')+VRBO_AFF,'_blank');
+      return;
+    }
+    var dates=''; if(ci.value) dates+='&checkin='+ci.value; if(co.value) dates+='&checkout='+co.value;
+    var w=window.open('about:blank','_blank');
+    var nav=function(url){ if(w){ w.location.href=url; } else { window.location.href=url; } };
+    var tag='&trip_sub1='+page+'&trip_sub3='+slug;
+    var browse='https://us.trip.com/hotels/?crn=1&adult='+guests+'&curr=USD&locale=en-US&'+AFF+tag+'-browse'+dates;
+    if(!raw){ nav(browse); return; }
+    var ctrl=('AbortController' in window)?new AbortController():null; var to=setTimeout(function(){ if(ctrl) ctrl.abort(); },9000);
+    var look=function(q){ return fetch('/.netlify/functions/resolve-city?q='+encodeURIComponent(q), ctrl?{signal:ctrl.signal}:{}).then(function(r){return r.json();}); };
+    look(raw).then(function(d){ return (d&&d.cityId)||raw.toLowerCase()===key ? d : look(key); })
+      .then(function(d){ clearTimeout(to);
+        if(d&&d.cityId){ nav('https://us.trip.com/hotels/list?cityId='+d.cityId+'&crn=1&adult='+guests+'&curr=USD&locale=en-US&'+AFF+tag+dates); }
+        else { nav(browse); } })
+      ['catch'](function(){ clearTimeout(to); nav(browse); });
+  });
+  document.getElementById('dgss-dest').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('dgss-btn').click(); } });
+})();
+</script>
 
   <div class="vh-note">Each button below opens Booking.com, our vacation-home partner: enter your destination, then filter for the kind of place you want — beach houses, cabins, condos or villas. The buttons do not carry that filter with them, so the last step is yours.</div>
 
