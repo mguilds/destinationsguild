@@ -4825,6 +4825,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://destinationsguild.com/lake-fishing-iceland-scandinavia.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://destinationsguild.com/lake-fishing-chile.html</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -4887,6 +4893,12 @@
   <url>
     <loc>https://destinationsguild.com/santa-fe-hotels.html</loc>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://destinationsguild.com/asheville-hotels.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
